@@ -100,7 +100,7 @@ jobs:
 
       - name: Ensure documentation is updated
         if: steps.list-changed.outputs.changed == 'true'
-        uses: docker://jnorwood/helm-docs:v1.14.2@sha256:7e562b49ab6b1dbc50c3da8f2dd6ffa8a5c6bba327b1c6335cc15ce29267979c
+        uses: docker://jnorwood/helm-docs:v1.15.0@sha256:b9d2f88fd69c5e21b2b1284b951cf72dec6ff4e0230e44ca8cfe7b2b850d9361
 
       - name: Commit changes
         if: steps.list-changed.outputs.changed == 'true'
