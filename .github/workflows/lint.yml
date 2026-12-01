@@ -28,7 +28,7 @@ jobs:
 
       - parallel:
           - name: Ensure documentation is updated
-            uses: docker://jnorwood/helm-docs:v1.15.0@sha256:b9d2f88fd69c5e21b2b1284b951cf72dec6ff4e0230e44ca8cfe7b2b850d9361
+            uses: docker://jnorwood/helm-docs:v1.15.1@sha256:7461e4371ac7fe04f1d7057d65f4c3b60c15e3c3485c246a793e82a4ae58d60a
 
           - name: Run chart-testing (list-changed)
             id: list-changed
