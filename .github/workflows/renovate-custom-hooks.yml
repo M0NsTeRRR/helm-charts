@@ -89,7 +89,7 @@ jobs:
             # Bump minor version of the chart and reset patch version to 0
             CHART_MINOR_VERSION=$((CHART_MINOR_VERSION+1))
             CHART_PATCH_VERSION=0
-          elif [[ "$APP_PATCH_VERSION" != "$PREV_APP_PATCH_VERSION" ]]; then
+          elif [[ "$APP_VERSION" != "$PREV_APP_VERSION" ]]; then
             # Bump patch version of the chart
             CHART_PATCH_VERSION=$((CHART_PATCH_VERSION+1))
           fi
