@@ -93,7 +93,7 @@ spec:
                 fieldRef:
                   fieldPath: status.podIP
             - name: HOMEPAGE_ALLOWED_HOSTS
-              value: {{ include "homepage.allowedHosts" . }}
+              value: {{ include "homepage.allowedHosts" . | quote }}
           {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
           {{- end }}
