@@ -52,8 +52,9 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
-Generate a comma-separated list of ingress hosts, Kubernetes internal service FQDNs,
-and custom allowed hosts for homepage.allowedHosts
+Generate a comma-separated list of ingress hosts, Gateway API route hostnames,
+Kubernetes internal service FQDNs and custom allowed hosts for homepage.allowedHosts.
+Empty and duplicate entries are removed.
 */}}
 {{- define "homepage.allowedHosts" -}}
 {{- $serviceList := list -}}
@@ -64,6 +65,15 @@ and custom allowed hosts for homepage.allowedHosts
 {{- if .Values.ingress.enabled -}}
   {{- range $host := .Values.ingress.hosts -}}
     {{- $serviceList = append $serviceList $host.host -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Add Gateway API route hostnames; rendered with tpl to match templates/route.yaml */ -}}
+{{- range $name, $route := .Values.route -}}
+  {{- if $route.enabled -}}
+    {{- range $host := $route.hostnames -}}
+      {{- $serviceList = append $serviceList (tpl $host $) -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 
@@ -91,8 +101,8 @@ and custom allowed hosts for homepage.allowedHosts
   {{- $serviceList = append $serviceList $host -}}
 {{- end -}}
 
-{{- /* Join the list with commas */ -}}
-{{- $serviceList | join "," -}}
+{{- /* Drop empty and duplicate entries, then join with commas */ -}}
+{{- $serviceList | compact | uniq | join "," -}}
 {{- end -}}
 
 
