@@ -8,7 +8,7 @@ homepage helm chart for Kubernetes
 
 ## Maintainers
 
-| Name | Email | URL |
+| Name | Email | Url |
 | ---- | ------ | --- |
 | Ludovic Ortega | <ludovic.ortega@adminafk.fr> |  |
 
