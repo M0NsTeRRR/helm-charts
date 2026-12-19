@@ -8,7 +8,7 @@ qbittorrent helm chart for Kubernetes
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Ludovic Ortega | <ludovic.ortega@adminafk.fr> |  |
 
@@ -40,11 +40,11 @@ cosign verify ghcr.io/m0nsterrr/helm-charts/qbittorrent:7.5.1 --certificate-iden
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| genericDevicePlugin | object | `{"affinity":{},"enabled":true,"extraEnv":[],"extraEnvFrom":[],"fullnameOverride":"","image":{"registry":"ghcr.io","repository":"squat/generic-device-plugin","sha":"","tag":"0.2.0"},"imagePullSecrets":[],"nameOverride":"","nodeSelector":{},"podAnnotations":{},"podLabels":{},"podSecurityContext":{},"priorityClassName":"system-node-critical","resources":{},"securityContext":{"privileged":true},"serviceAccount":{"annotations":{},"automount":true,"create":true,"name":""},"serviceMonitor":{"enabled":false,"interval":"30s","labels":{},"metricRelabelings":[],"namespace":null,"path":"/metrics","relabelings":[],"scheme":"http","scrapeTimeout":"30s","service":{"port":8080},"targetLabels":[],"tlsConfig":{}},"tolerations":[],"updateStrategy":{"type":"RollingUpdate"}}` | A Kubernetes device plugin to schedule generic Linux devices (used for /dev/tun) |
+| genericDevicePlugin | object | `{"affinity":{},"enabled":true,"extraEnv":[],"extraEnvFrom":[],"fullnameOverride":"","image":{"registry":"ghcr.io","repository":"squat/generic-device-plugin","sha":"","tag":"0.3.0"},"imagePullSecrets":[],"nameOverride":"","nodeSelector":{},"podAnnotations":{},"podLabels":{},"podSecurityContext":{},"priorityClassName":"system-node-critical","resources":{},"securityContext":{"privileged":true},"serviceAccount":{"annotations":{},"automount":true,"create":true,"name":""},"serviceMonitor":{"enabled":false,"interval":"30s","labels":{},"metricRelabelings":[],"namespace":null,"path":"/metrics","relabelings":[],"scheme":"http","scrapeTimeout":"30s","service":{"port":8080},"targetLabels":[],"tlsConfig":{}},"tolerations":[],"updateStrategy":{"type":"RollingUpdate"}}` | A Kubernetes device plugin to schedule generic Linux devices (used for /dev/tun) |
 | genericDevicePlugin.enabled | bool | `true` | Enable generic device plugin daemonset |
 | genericDevicePlugin.extraEnv | list | `[]` | Environment variables to add to the qbittorrent pods |
 | genericDevicePlugin.extraEnvFrom | list | `[]` | Environment variables from secrets or configmaps to add to the qbittorrent pods |
-| genericDevicePlugin.image.tag | string | `"0.2.0"` | Overrides the image tag whose default is the chart appVersion. |
+| genericDevicePlugin.image.tag | string | `"0.3.0"` | Overrides the image tag whose default is the chart appVersion. |
 | genericDevicePlugin.priorityClassName | string | `"system-node-critical"` | Priority class to be assigned to the Pod(s). |
 | genericDevicePlugin.serviceAccount.annotations | object | `{}` | Annotations to add to the service account |
 | genericDevicePlugin.serviceAccount.automount | bool | `true` | Automatically mount a ServiceAccount's API credentials? |
