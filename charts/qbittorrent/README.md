@@ -8,7 +8,7 @@ qbittorrent helm chart for Kubernetes
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Ludovic Ortega | <ludovic.ortega@adminafk.fr> |  |
 

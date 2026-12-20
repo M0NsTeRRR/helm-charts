@@ -26,25 +26,27 @@ jobs:
           - name: Set up chart-testing
             uses: helm/chart-testing-action@v2.9.0
 
-      - parallel:
-          - name: Ensure documentation is updated
-            uses: docker://jnorwood/helm-docs:v1.16.1@sha256:2a582075b544e7cd3aa4d8aed78d3bd206b2e547ec5cb9c66ffb4cbde75f0525
-
-          - name: Run chart-testing (list-changed)
-            id: list-changed
-            run: |
-              changed=$(ct list-changed --target-branch ${TARGET_BRANCH})
-              if [[ -n "$changed" ]]; then
-                echo "changed=true" >> "$GITHUB_OUTPUT"
-              fi
-            env:
-              TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+      - name: Run chart-testing (list-changed)
+        id: list-changed
+        run: |
+          changed=$(ct list-changed --target-branch ${TARGET_BRANCH})
+          if [[ -n "$changed" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
 
       - name: Run chart-testing
         if: steps.list-changed.outputs.changed == 'true'
         run: ct lint --target-branch ${TARGET_BRANCH} --validate-maintainers=false
         env:
           TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+
+      - name: Ensure documentation is updated
+        uses: docker://jnorwood/helm-docs:v1.16.1@sha256:2a582075b544e7cd3aa4d8aed78d3bd206b2e547ec5cb9c66ffb4cbde75f0525
+
+      - name: Fail if documentation is out of date
+        run: git diff --exit-code -- charts
 
       # - name: Create kind cluster
       #   if: steps.list-changed.outputs.changed == 'true'
