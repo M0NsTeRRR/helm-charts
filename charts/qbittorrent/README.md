@@ -1,6 +1,6 @@
 # qbittorrent
 
-![Version: 7.5.1](https://img.shields.io/badge/Version-7.5.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 5.3.1](https://img.shields.io/badge/AppVersion-5.3.1-informational?style=flat-square)
+![Version: 7.5.2](https://img.shields.io/badge/Version-7.5.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 5.3.1](https://img.shields.io/badge/AppVersion-5.3.1-informational?style=flat-square)
 
 qbittorrent helm chart for Kubernetes
 
@@ -33,18 +33,18 @@ helm install qbittorrent oci://ghcr.io/m0nsterrr/helm-charts/qbittorrent
 Verify the signature with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) :
 
 ```console
-cosign verify ghcr.io/m0nsterrr/helm-charts/qbittorrent:7.5.1 --certificate-identity-regexp=^https://github.com/M0NsTeRRR/helm-charts.*$ --certificate-oidc-issuer=https://token.actions.githubusercontent.com
+cosign verify ghcr.io/m0nsterrr/helm-charts/qbittorrent:7.5.2 --certificate-identity-regexp=^https://github.com/M0NsTeRRR/helm-charts.*$ --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 ```
 
 ## Values
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| genericDevicePlugin | object | `{"affinity":{},"enabled":true,"extraEnv":[],"extraEnvFrom":[],"fullnameOverride":"","image":{"registry":"ghcr.io","repository":"squat/generic-device-plugin","sha":"","tag":"0.2.0"},"imagePullSecrets":[],"nameOverride":"","nodeSelector":{},"podAnnotations":{},"podLabels":{},"podSecurityContext":{},"priorityClassName":"system-node-critical","resources":{},"securityContext":{"privileged":true},"serviceAccount":{"annotations":{},"automount":true,"create":true,"name":""},"serviceMonitor":{"enabled":false,"interval":"30s","labels":{},"metricRelabelings":[],"namespace":null,"path":"/metrics","relabelings":[],"scheme":"http","scrapeTimeout":"30s","service":{"port":8080},"targetLabels":[],"tlsConfig":{}},"tolerations":[],"updateStrategy":{"type":"RollingUpdate"}}` | A Kubernetes device plugin to schedule generic Linux devices (used for /dev/tun) |
+| genericDevicePlugin | object | `{"affinity":{},"enabled":true,"extraEnv":[],"extraEnvFrom":[],"fullnameOverride":"","image":{"registry":"ghcr.io","repository":"squat/generic-device-plugin","sha":"","tag":"0.3.0"},"imagePullSecrets":[],"nameOverride":"","nodeSelector":{},"podAnnotations":{},"podLabels":{},"podSecurityContext":{},"priorityClassName":"system-node-critical","resources":{},"securityContext":{"privileged":true},"serviceAccount":{"annotations":{},"automount":true,"create":true,"name":""},"serviceMonitor":{"enabled":false,"interval":"30s","labels":{},"metricRelabelings":[],"namespace":null,"path":"/metrics","relabelings":[],"scheme":"http","scrapeTimeout":"30s","service":{"port":8080},"targetLabels":[],"tlsConfig":{}},"tolerations":[],"updateStrategy":{"type":"RollingUpdate"}}` | A Kubernetes device plugin to schedule generic Linux devices (used for /dev/tun) |
 | genericDevicePlugin.enabled | bool | `true` | Enable generic device plugin daemonset |
 | genericDevicePlugin.extraEnv | list | `[]` | Environment variables to add to the qbittorrent pods |
 | genericDevicePlugin.extraEnvFrom | list | `[]` | Environment variables from secrets or configmaps to add to the qbittorrent pods |
-| genericDevicePlugin.image.tag | string | `"0.2.0"` | Overrides the image tag whose default is the chart appVersion. |
+| genericDevicePlugin.image.tag | string | `"0.3.0"` | Overrides the image tag whose default is the chart appVersion. |
 | genericDevicePlugin.priorityClassName | string | `"system-node-critical"` | Priority class to be assigned to the Pod(s). |
 | genericDevicePlugin.serviceAccount.annotations | object | `{}` | Annotations to add to the service account |
 | genericDevicePlugin.serviceAccount.automount | bool | `true` | Automatically mount a ServiceAccount's API credentials? |
