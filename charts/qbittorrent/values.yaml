@@ -314,7 +314,7 @@ genericDevicePlugin:
     registry: ghcr.io
     repository: squat/generic-device-plugin
     # -- Overrides the image tag whose default is the chart appVersion.
-    tag: "0.2.0"
+    tag: "0.3.0"
     sha: ""
 
   # -- Priority class to be assigned to the Pod(s).
