@@ -5,7 +5,7 @@ description: qbittorrent helm chart for Kubernetes
 type: application
 version: 7.5.2
 # image: ghcr.io/home-operations/qbittorrent
-appVersion: "5.3.1"
+appVersion: "5.3.2"
 maintainers:
   - name: Ludovic Ortega
     email: ludovic.ortega@adminafk.fr
