@@ -209,7 +209,7 @@ qbittorrent:
       registry: docker.io
       repository: qmcgaw/gluetun
       pullPolicy: IfNotPresent
-      tag: "v3.41.3"
+      tag: "v3.41.4"
       sha: ""
     extraEnv: []
     extraEnvFrom: []
